@@ -1,5 +1,6 @@
 require "paybook/version"
 require "httparty"
+require "json"
 
 module Paybook
 	class Api
@@ -12,15 +13,28 @@ module Paybook
 			@api_key = api_key
 		end
 
+		# Credentials travel in the Authorization header and the JSON body, never in the URL.
 		def connect(params=nil, method, endpoint)
+			params = (params || {}).dup
+			api_key = params.delete(:api_key)
+			token = params.delete(:token)
+
+			headers = {}
+			if token
+				headers['Authorization'] = "TOKEN token=#{token}"
+			elsif api_key
+				headers['Authorization'] = "api_key api_key=#{api_key}"
+			end
+
 			if method == 'get'
-				response = self.class.get(endpoint, :query => params)
+				response = self.class.get(endpoint, :query => params, :headers => headers)
 			elsif method == 'post'
-				response = self.class.post(endpoint, :query => params)
+				headers['Content-Type'] = 'application/json'
+				response = self.class.post(endpoint, :body => params.to_json, :headers => headers)
 			elsif method == 'delete'
-				response = self.class.delete(endpoint, :query => params)
+				response = self.class.delete(endpoint, :query => params, :headers => headers)
 			else
-				print 1
+				raise ArgumentError, "unsupported method: #{method}"
 			end
 
 			return JSON.parse(response.body)
@@ -51,7 +65,7 @@ module Paybook
 			data = {
 				:api_key => @api_key
 			}
-			return self.connect(data, 'get', 'catalogues/site_organizations')
+			return self.connect(data, 'get', '/catalogues/site_organizations')
 		end
 
 		def user_list
@@ -100,7 +114,7 @@ module Paybook
 				:token => token,
         :credentials => credentials
 			}
-			return self.connect(data, 'get', '/credentials')
+			return self.connect(data, 'post', '/credentials/pulls')
 		end
 		
 		def get_accounts(token)

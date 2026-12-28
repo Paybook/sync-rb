@@ -1,29 +1,30 @@
 PATH
   remote: .
   specs:
-    paybook (0.0.14)
+    paybook (0.0.15)
+      httparty (>= 0.24.0, < 1.0)
 
 GEM
   remote: https://rubygems.org/
   specs:
-    httparty (0.20.0)
-      mime-types (~> 3.0)
+    csv (3.4.0)
+    httparty (0.25.1)
+      csv
+      mini_mime (>= 1.0.0)
       multi_xml (>= 0.5.2)
-    mime-types (3.4.1)
-      mime-types-data (~> 3.2015)
-    mime-types-data (3.2021.1115)
+    mini_mime (1.1.5)
+    minitest (5.26.1)
     multi_xml (0.6.0)
-    rake (13.0.6)
+    rake (13.4.2)
 
 PLATFORMS
-  arm64-darwin-20
   ruby
 
 DEPENDENCIES
-  bundler (~> 2.2.10)
-  httparty
+  bundler (~> 2.2)
+  minitest (~> 5.0)
   paybook!
   rake (~> 13.0)
 
 BUNDLED WITH
-   2.2.32
+   2.4.22
