@@ -2,11 +2,7 @@
 
 ## Requirements
 
-HTTPARTY => Install HTTPARTY gem
-```ruby
-gem install 'httparty'
-```
-
+Ruby 2.7 or later. HTTParty is installed with the gem.
 
 ## Installation Paybook Gem
 
